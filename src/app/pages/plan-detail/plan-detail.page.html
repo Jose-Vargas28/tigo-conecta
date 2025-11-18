@@ -1,0 +1,21 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>{{ plan?.nombre }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content *ngIf="plan">
+  <ion-card>
+    <img [src]="plan.imagenUrl || 'assets/default.png'" />
+    <ion-card-header>
+      <ion-card-title>{{ plan.nombre }}</ion-card-title>
+      <ion-card-subtitle>{{ plan.precio | currency:'USD' }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Datos:</strong> {{ plan.datosMoviles }}</p>
+      <p><strong>Minutos:</strong> {{ plan.minutosVoz }}</p>
+      <p><strong>SMS:</strong> {{ plan.sms }}</p>
+    </ion-card-content>
+    <ion-button expand="block" color="success">Contratar</ion-button>
+  </ion-card>
+</ion-content>

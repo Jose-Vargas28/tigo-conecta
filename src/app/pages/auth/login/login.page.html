@@ -1,0 +1,16 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Iniciar Sesión</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-item>
+    <ion-input [(ngModel)]="email" placeholder="Correo"></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-input [(ngModel)]="password" type="password" placeholder="Contraseña"></ion-input>
+  </ion-item>
+  <ion-button expand="block" (click)="login()">Entrar</ion-button>
+  <ion-button fill="clear" routerLink="/auth/register">¿No tienes cuenta? Regístrate</ion-button>
+</ion-content>

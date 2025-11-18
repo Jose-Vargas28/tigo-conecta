@@ -1,0 +1,20 @@
+import { Injectable } from '@angular/core';
+import { CanActivate, Router } from '@angular/router';
+import { AuthService } from '../services/auth';
+
+@Injectable({ providedIn: 'root' })
+export class RoleGuard implements CanActivate {
+  constructor(private authService: AuthService, private router: Router) {}
+
+  async canActivate(): Promise<boolean> {
+    const user = await this.authService.getUser();
+    const rol = (user as any)?.user_metadata?.rol;
+
+    if (rol === 'asesor_comercial') {
+      return true;
+    }
+
+    this.router.navigate(['/catalog']);
+    return false;
+  }
+}

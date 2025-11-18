@@ -1,0 +1,17 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Dashboard Asesor</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    <ion-item *ngFor="let plan of planes">
+      <ion-label>
+        <h2>{{ plan.nombre }}</h2>
+        <p>{{ plan.precio | currency:'USD' }}</p>
+      </ion-label>
+      <ion-button color="danger" (click)="deletePlan(plan.id)">Eliminar</ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>
